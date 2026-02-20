@@ -1,0 +1,383 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ─── Design Tokens ─────────────────────────────────────────── */
+:root {
+    --bg-base: #0d0d12;
+    --surface: rgba(255, 255, 255, 0.04);
+    --surface-hover: rgba(255, 255, 255, 0.07);
+    --surface-elevated: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(127, 255, 47, 0.3);
+
+    --accent: #57FF2F;
+    --accent-dim: rgba(87, 255, 47, 0.15);
+    --accent-glow: rgba(87, 255, 47, 0.08);
+
+    --amber: #FBBF24;
+    --amber-dim: rgba(251, 191, 36, 0.15);
+
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.65);
+    --text-muted: rgba(255, 255, 255, 0.35);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+}
+
+/* ─── Orb Pulse Keyframes ────────────────────────────────────── */
+@keyframes pulse-green {
+    0% {
+        opacity: 0.55;
+        transform: scale(1) rotate(0deg);
+    }
+
+    40% {
+        opacity: 0.85;
+        transform: scale(1.18) rotate(6deg);
+    }
+
+    70% {
+        opacity: 0.42;
+        transform: scale(0.92) rotate(-4deg);
+    }
+
+    100% {
+        opacity: 0.55;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes pulse-blue {
+    0% {
+        opacity: 0.5;
+        transform: scale(1) rotate(0deg);
+    }
+
+    35% {
+        opacity: 0.8;
+        transform: scale(1.15) rotate(-8deg);
+    }
+
+    65% {
+        opacity: 0.38;
+        transform: scale(0.9) rotate(5deg);
+    }
+
+    100% {
+        opacity: 0.5;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Green orb — left */
+body::before {
+    content: '';
+    position: fixed;
+    top: 5%;
+    left: -12%;
+    width: 65vw;
+    height: 72vh;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(85, 118, 0, 0.45) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: pulse-green 7s ease-in-out infinite;
+    transform-origin: 30% 50%;
+}
+
+/* Blue orb — right */
+body::after {
+    content: '';
+    position: fixed;
+    top: 10%;
+    right: -14%;
+    width: 62vw;
+    height: 78vh;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(10, 30, 105, 0.65) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: pulse-blue 9s ease-in-out infinite;
+    transform-origin: 70% 50%;
+}
+
+/* Ensure page content stacks above the pulsing orbs */
+#root {
+    position: relative;
+    z-index: 1;
+}
+
+/* ─── Focus Ring ─────────────────────────────────────────────── */
+*:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+/* ─── Stats Grid ─────────────────────────────────────────────── */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+@media (min-width: 600px) {
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+}
+
+/* ─── Mobile header tweaks ───────────────────────────────────── */
+@media (max-width: 480px) {
+    header {
+        padding-top: 32px !important;
+        padding-bottom: 24px !important;
+    }
+}
+
+/* ─── Glass Card ─────────────────────────────────────────────── */
+
+.glass-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.13);
+}
+
+/* ─── Badge Pill ─────────────────────────────────────────────── */
+.badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+/* ─── Stat Card ──────────────────────────────────────────────── */
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: border-color 0.25s ease, transform 0.2s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+}
+
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ─── Dark Input ─────────────────────────────────────────────── */
+.dark-input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.dark-input::placeholder {
+    color: var(--text-muted);
+}
+
+.dark-input:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.dark-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(87, 255, 47, 0.03);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* ─── Medication Row ─────────────────────────────────────────── */
+.med-row {
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+.med-row:last-child {
+    border-bottom: none;
+}
+
+.med-row:hover {
+    background: var(--surface-hover);
+}
+
+.med-row.expanded {
+    background: var(--surface-elevated);
+}
+
+/* ─── Expand Panel ───────────────────────────────────────────── */
+.expand-panel {
+    border-top: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.2);
+    animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ─── Status Badges ──────────────────────────────────────────── */
+.badge-active {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(87, 255, 47, 0.25);
+}
+
+.badge-completed {
+    background: rgba(156, 163, 175, 0.12);
+    color: rgba(156, 163, 175, 0.85);
+    border: 1px solid rgba(156, 163, 175, 0.18);
+}
+
+/* ─── Detail Info Block ──────────────────────────────────────── */
+.detail-block {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+}
+
+/* ─── Skeleton shimmer ───────────────────────────────────────── */
+@keyframes shimmer {
+    0% {
+        background-position: -600px 0;
+    }
+
+    100% {
+        background-position: 600px 0;
+    }
+}
+
+.skeleton {
+    border-radius: 6px;
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0.04) 0%,
+            rgba(255, 255, 255, 0.09) 50%,
+            rgba(255, 255, 255, 0.04) 100%);
+    background-size: 600px 100%;
+    animation: shimmer 1.4s ease infinite;
+}
+
+/* ─── Logo Text ──────────────────────────────────────────────── */
+.logo-white {
+    color: var(--text-primary);
+}
+
+.logo-green {
+    color: var(--accent);
+}
+
+/* ─── Footer bar ─────────────────────────────────────────────── */
+.footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 48px;
+    padding-bottom: 32px;
+}
+
+.footer-bar span {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-bar span::before,
+.footer-bar span::after {
+    content: '·';
+    opacity: 0.4;
+}
